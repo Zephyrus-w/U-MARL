@@ -1,0 +1,44 @@
+{
+  "u_marl_judger_real_unsure_26000": {
+    "file_name": "${DATA_ROOT}/phase1/direct_judger_real_unsure_26000_sft_train.jsonl",
+    "columns": {
+      "prompt": "input",
+      "response": "output"
+    }
+  },
+  "u_marl_instruct_oms_format_1660": {
+    "file_name": "${DATA_ROOT}/primary_agents/omission_1660.jsonl",
+    "columns": {
+      "prompt": "input",
+      "response": "output"
+    }
+  },
+  "u_marl_instruct_grammar_format_600": {
+    "file_name": "${DATA_ROOT}/primary_agents/grammatical_600.jsonl",
+    "columns": {
+      "prompt": "input",
+      "response": "output"
+    }
+  },
+  "u_marl_instruct_fact_format_600": {
+    "file_name": "${DATA_ROOT}/primary_agents/factual_600.jsonl",
+    "columns": {
+      "prompt": "input",
+      "response": "output"
+    }
+  },
+  "u_marl_instruct_term_format_1006": {
+    "file_name": "${DATA_ROOT}/primary_agents/terminology_1006.jsonl",
+    "columns": {
+      "prompt": "input",
+      "response": "output"
+    }
+  },
+  "u_marl_instruct_loanword_format_600": {
+    "file_name": "${DATA_ROOT}/primary_agents/loanword_600.jsonl",
+    "columns": {
+      "prompt": "input",
+      "response": "output"
+    }
+  }
+}

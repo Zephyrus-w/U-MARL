@@ -1,0 +1,112 @@
+models:
+  primary_base_model_path: ${REPO_ROOT}/post_training/sft_for_instruct/models/instruct_oms_format/checkpoint-52
+  primary_model_paths:
+    omission: ${REPO_ROOT}/post_training/sft_for_instruct/models/instruct_oms_format/checkpoint-52
+    grammatical: ${REPO_ROOT}/post_training/sft_for_instruct/models/instruct_grammar_format/checkpoint-19
+    factual: ${REPO_ROOT}/post_training/sft_for_instruct/models/instruct_fact_format/checkpoint-19
+    term: ${REPO_ROOT}/post_training/sft_for_instruct/models/instruct_term_format/checkpoint-32
+    loanword: ${REPO_ROOT}/post_training/sft_for_instruct/models/instruct_loanword_format/checkpoint-19
+  judge_model_path: ${REPO_ROOT}/post_training/phase1_judger_sft/models/instruct_no_reason_judger_real26000_plus_instruct_test450_4to1/epoch-4
+
+data:
+  train_path: ${REPO_ROOT}/post_training/raw_data/en-mr-2022-train-span-4666_part5.json
+  prompt_config_path: ${REPO_ROOT}/prompts/for_instruct/agent_prompts_instruct.json
+  direct_judger_prompt_path: ${REPO_ROOT}/prompts/for_instruct/direct_judge_instruct.txt
+
+output:
+  output_dir: ${REPO_ROOT}/post_training/phase2_primary_rl/results/instruct_sft_bases_atgrpo_reward_mccf1_4666_10epoch
+
+checkpoint:
+  save_optimizer_state: false
+  save_step_recovery: true
+  keep_optimizer_checkpoints: 1
+
+training:
+  seed: 42
+  epochs: 10
+  global_batch_size: 128
+  k: 4
+  max_model_len: 4096
+  max_length: 4096
+  max_prompt_length: 3072
+  max_response_length: 1024
+  old_logprob_max_response_length: 1024
+  update_max_response_length: 1024
+  vllm_max_model_len: 4096
+  sampling_temperature: 0.8
+  greedy_temperature: 0.1
+  top_p: 1.0
+  actor_lr: 3.0e-05
+  weight_decay: 0.01
+  grad_clip: 1.0
+  entropy_coeff: 0.0
+  clip_ratio: 0.2
+  bf16: true
+  gradient_checkpointing: true
+  flash_attention: true
+  thinking: 'no'
+  parser_profile: instruct_no_reason
+  norm_adv_by_std: true
+  micro_batch_size: 2
+  old_logprob_micro_batch_size: 2
+  rollout_backend: ray_vllm
+  judge_backend: ray_vllm
+  rollout_batch_size: 256
+  rollout_fallback_batch_size: 0
+  ray_num_gpus: 8
+  role_gpu_allocation:
+    omission: 2
+    grammatical: 2
+    factual: 2
+    term: 1
+    loanword: 1
+  ray_temp_dir: /tmp/mr_mccf1
+  vllm_gpu_memory_utilization: 0.9
+  vllm_enforce_eager: true
+  model_load_stagger_seconds: 2
+  judge_vllm_num_workers: 4
+  judge_vllm_startup_retries: 3
+  judge_max_prompt_length: 3072
+  judge_max_response_length: 1024
+  judge_vllm_max_model_len: 4096
+  judge_vllm_max_num_seqs: 256
+  judge_vllm_gpu_memory_utilization: 0.9
+  judge_vllm_enforce_eager: true
+  update_mini_batch_size: 8
+  distributed_backend: manual_lora_allreduce
+  torch_distributed_backend: gloo
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+
+reward:
+  eps: 1.0e-08
+  duplicate_penalty_weight: 0.0
+  missing_think_reward: -1.0
+  format_invalid_reward: -1.0
+  valid_reward_floor: 0.0
+
+wandb:
+  project: u-marl-atgrpo
+  run_name: instruct_sft_bases_atgrpo_reward_mccf1_4666_10epoch
+  append_run_mode_suffix: true
+  mode: offline
+
+smoke:
+  sample_count: 8
+  global_batch_size: 8
+  k: 2
+  max_prompt_length: 3072
+  max_response_length: 1024
+  gradient_checkpointing: false
+  update_steps: 1

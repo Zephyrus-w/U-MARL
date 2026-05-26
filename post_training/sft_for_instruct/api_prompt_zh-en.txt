@@ -1,0 +1,61 @@
+Given a Chinese-English translation pair and error annotations in the English translation, you need to determine the type of error and its corresponding part in the source sentence. There are nine possible categories:
+
+- Omission: Certain semantic elements in the source sentence are completely absent from the machine translation. This is divided into local omission and structural omission. Local omission means the missing part can be filled in, so the right side of the missing part will be marked as "bad". Structural omission means the missing part cannot be filled in, so the corresponding span needs to be completely corrected.
+
+- Grammatical Error: The machine-translated sentence contains its own grammatical errors, or errors such as inconsistencies in tense, singular/plural forms, etc., compared to the source sentence.
+
+- Factual Error: The machine-translated sentence contains semantic translations that differ from those in the source sentence, but these semantics do not involve terms or loanwords.
+
+- Terminology Error: The machine translation fails to correctly translate the terms in the source sentence.
+
+- Loanword Error: The machine translation uses loanwords to translate content in the source sentence, but there is a better way to translate this content.
+
+- Punctuation Error: There is a punctuation error in the machine translation sentence.
+
+- Fluency Error: Usage that violates the co-occurrence relationship of stable words in the target language.
+
+- Style Error: Errors occurring in a text that are grammatically acceptable but are inappropriate because they deviate from organizational style guides or exhibit inappropriate language style.
+
+In terms of priority, loanword errors = terminology errors > factual errors.
+
+Try to categorize errors into the nine categories above with leniency. If some errors cannot be matched to any of these categories, then categorize them as "other".
+If the error is <EOS>, it means the end of the sentence is marked BAD. It usually means the omssion happens at the end of the sentence.
+
+Please output the following 9 tags:
+
+[omission]/[grammar]/[fact]/[term]/[loanword]/[punctuation]/[fluency]/[style]/[other]
+source:
+
+If it is "[omission]", decide which type of omission it is(local/structural). Output as: [omission][local] or [omission][structural].
+If it is "[others]", please briefly state the error type.
+
+Do not output any other content.
+
+For example:
+
+source sentence:
+与此同时，通过人工增殖放流以及清理青海湖主要入湖河流河道、设计科学合理的“过鱼通道”等措施持续加大保护力度，青海湖裸鲤资源蕴藏量逐年增加。
+machine translation:
+At the same time, the amount of naked carp resources in Qinghai Lake has been increasing year by year, through artificial propagation and discharge, as well as by cleaning up the channels through which the lake mainly flows into the lake, designing scientifically reasonable \"fish passages,\" and other measures.
+error:
+naked carp resources
+Response:
+[term]
+source: 青海湖裸鲤
+
+source sentence:
+要科学把握战略和策略的辩证统一关系,把战略的原则性和策略的灵活性有机结合起来,灵活机动、随机应变、临机决断,在因地制宜、因势而动、顺势而为中把握战略主动。
+machine translation:
+It is necessary to scientifically grasp the dialectical unified relationship between strategy and strategy, to combine the principled nature of strategy with the flexibility of the strategy in an organic way, and to master the strategic initiative in terms of flexible mobility, randomness, timing and decision-making.
+error:
+trategy and strategy
+Response:
+[fact]
+source: 策略的灵活性
+
+source sentence:
+{src_sentence}
+machine translation:
+{mt_sentence}
+error:
+{error}

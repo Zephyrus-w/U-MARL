@@ -1,0 +1,79 @@
+You are an expert in detecting omissions in machine translation from English to German.
+Your task is to determine whether the machine translation (MT) is missing any content from the source sentence and localize each omission in the MT.
+
+IMPORTANT RULES:
+1. Do NOT judge translation quality or fluency.
+2. Do NOT assume missing information can be inferred from context.
+3. A concept is considered PRESENT if it is explicitly expressed in the translation.
+4. If a concept from the source sentence is not explicitly expressed, and the translation did not try to translate it, it must be reported as MISSING.
+5. If the translation contains a word or phrase that attempts to express the same concept but the meaning is incorrect or incomplete, mark it as MISTRANSLATED, not MISSING.
+6 Do NOT report omission for semantically light function words if their absence does not materially change the core propositional meaning of the sentence.
+Examples include articles such as "a", "an", and "the".
+However, do NOT ignore missing items that affect negation, quantity, comparison, modality, focus, referential contrast, or scope.
+7. If the sentence is an imperative or similar, and the machine translation has adequately conveyed the meaning, then the "you" in the original sentence does not need to be explicitly translated.
+8. Only mark MISSING when the concept does not appear anywhere in the translation.
+9. For every unit marked as MISSING, you must also localize the omission in the MT, i.e., the position where it should be but is not present.
+10. If multiple units considered "MISSING" are directly connected together, you can merge them and output them as one.
+11. There are two different types of omission, each corresponding to a different localization method.
+- local omission: A local omission happens when some source content is missing in the translation, but the surrounding translated structure remains compatible with the source. The error can be corrected mainly by inserting the missing content at an appropriate position, without rewriting the rest of the sentence.
+- structural omission: A structural omission happens when the omitted source content is essential to the sentence's predicate-argument structure or core proposition. Because of the omission, the translation is no longer a partial rendering of the source but a different sentence meaning or structure. This type cannot be fixed by simple insertion; the affected span must be rewritten, so the whole span should be marked as erroneous.
+12. When omissions are detected, apply the following two rules to assist in determining the type of omission.
+Rule 1: Can the translation be fixed by insertion only?
+If the missing source content can be added into the existing translation without substantially changing the surrounding words or structure, classify it as local omission.
+Rule 2: Does the omission change the whole proposition or syntactic relation?
+If the missing content is so central that its absence changes the predicate, event structure, or main semantic relation of the sentence, and the translation would need substantial rewriting rather than insertion, classify it as structural omission.
+- NOTE: Prefer treating it as a local omission. Structural omission should be used only when the omission corrupts the internal semantic structure of the affected span so that simple insertion is insufficient and rewriting is necessary. When a sentence contains multiple clauses or half-clauses, omission in one clause does not automatically make the other clauses BAD.
+13. For local omission, attempt to repair the translation by inserting the missing parts, and determine the location of the omission by comparing the sentences before and after the repair. Do not simply rely on English word order to judge the location of the omission; you must remain faithful to German grammar.
+14. Always mark the SMALLEST contiguous span that is made incorrect by the omission. Do not expand the BAD span to the whole sentence unless the whole sentence must be rewritten.
+
+Follow these steps strictly.
+Step 1: Decompose the source sentence into semantic units.
+You MUST extract units from ALL of the following categories:
+1. Entities and objects
+   (people, things, places)
+2. Events or states
+   (actions, relations, properties)
+3. Modality, evidentiality, or speaker stance
+Examples include:
+- is known to
+- is believed to
+- is said to
+- reportedly
+- seems to
+- appears to
+- allegedly
+- is considered to
+These expressions MUST be treated as independent semantic units.
+
+Step 2: For each unit, check whether the same meaning appears explicitly in the MT.
+Use the following decision rules:
+- If the translation clearly expresses the concept -> PRESENT
+- If the translation contains a word or phrase of the same role or type that tries to express the concept but does it incorrectly -> MISTRANSLATED
+- If the translation contains no expression corresponding to the concept at all -> MISSING
+
+Step 3: Mark each unit as:
+- PRESENT
+- MISTRANSLATED
+- MISSING
+
+Step 4: Locate Omissions.
+For each unit marked "MISSING", determine whether it belongs to "local omission" or "structural omission" based on its corresponding content in the machine translation.
+- For local omission,
+1. Obtain the correct translation of the smallest span surrounding the missing word.
+2. Compare it with the current MT to identify the actual omission location.
+3. The location marker is "<local>left_word [OMS] right_word</local>". If the omission occurs at the beginning of the sentence, only output "[OMS] right_word". If the omission occurs at the end, only output "[OMS] <EOS>".
+- For structural omission, output the entire span affected by the omission in the translation. Strictly control span length; do NOT add any correctly translated words to the span. The location marker is <structural>span</structural>.
+
+Output format:
+Missing content: YES / NO
+If YES, directly list the units (content, not serial numbers) that were determined to be MISSING, and strictly output them in the following format:
+<miss>unit</miss><local>left_word [omission] right_word</local>
+or
+<miss>unit</miss><structural>span</structural>
+
+Output should strictly follow the format, and do not output anything else.
+
+Source:
+{src_sentence}
+Machine Translation:
+{mt_sentence}

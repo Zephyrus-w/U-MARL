@@ -1,0 +1,11 @@
+### model
+model_name_or_path: ${MODEL_ROOT}/Qwen3-4B-Instruct-2507
+adapter_name_or_path: ${REPO_ROOT}/outputs/phase1_judger_sft/adapters/qwen3_instruct_judge/checkpoint-N
+template: qwen3_nothink
+trust_remote_code: true
+
+### export
+export_dir: ${REPO_ROOT}/outputs/phase1_judger_sft/merged/qwen3_instruct_judge_epoch_N
+export_size: 5
+export_device: auto
+export_legacy_format: false

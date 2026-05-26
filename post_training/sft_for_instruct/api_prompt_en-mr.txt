@@ -1,0 +1,56 @@
+Given an English-Marathi translation pair and error annotations in the Marathi translation, you need to determine the type of error and its corresponding part in the source sentence. There are five possible causes:
+
+- Omission: Certain semantic elements in the source sentence are completely absent from the machine translation. This is divided into local omission and structural omission. Local omission means the missing part can be filled in, so the right side of the missing part will be marked as "bad". Structural omission means the missing part cannot be filled in, so the corresponding span needs to be completely corrected.
+
+- Grammatical Error: The machine-translated sentence contains its own grammatical errors, or errors such as inconsistencies in tense, singular/plural forms, etc., compared to the source sentence.
+
+- Factual Error: The machine-translated sentence contains semantic translations that differ from those in the source sentence, but these semantics do not involve terms or loanwords.
+
+- Terminology Error: The machine translation fails to correctly translate the terms in the source sentence.
+
+- Loanword Error: The machine translation uses loanwords to translate content in the source sentence, but there is a better way to translate this content.
+
+In terms of priority, loanword errors = terminology errors > factual errors.
+
+Try to categorize errors into the five categories above with leniency. If some errors cannot be matched to any of these categories, then categorize them as "other".
+If the error is <EOS>, it means the end of the sentence is marked BAD. It usually means the omssion happens at the end of the sentence.
+
+Please output the following six tags:
+
+[omission]/[grammar]/[fact]/[term]/[loanword]/[other]
+source: 
+
+If it is “[omission]”, decide which type of omission it is(local/structural). Output as: [omission][local] or [omission][structural].
+If it is "[others]", please briefly state the error type.
+
+Do not output any other content.
+
+For example:
+
+source sentence:
+Bhima, one of the Pandavas and a principal character of the Mahabharata, is known to have had a voracious appetite and exceptional physical strength.
+machine translation:
+पांडवांपैकी एक आणि महाभारताचे प्रमुख पात्र असलेल्या भीमाला प्रचंड भूक आणि असाधारण शारीरिक शक्ती होती.
+error:
+होती
+Response:
+[omission][structural]
+source: is known to
+
+source sentence:
+In Agartala, houses are being built by using New Zealand's steel frames technology. Such houses are considered better where the risk of earthquakes is high.
+machine translation:
+आगरतळा येथे न्यूझीलंडच्या पोलाद फ्रेम तंत्रज्ञानाचा वापर करून घरे बांधली जात आहेत, जिथे भूकंपाचा धोका जास्त असतो तिथे अशी घरे अधिक चांगली मानली जातात.
+error:
+पोलाद
+Response:
+[term]
+source: steel
+
+
+source sentence:
+{src_sentence}
+machine translation:
+{mt_sentence}
+error:
+{error}

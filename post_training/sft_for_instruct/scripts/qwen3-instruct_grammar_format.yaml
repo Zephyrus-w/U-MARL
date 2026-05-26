@@ -1,0 +1,37 @@
+### model
+model_name_or_path: ${MODEL_ROOT}/instruct-2507_mr_3b_delta
+trust_remote_code: true
+disable_gradient_checkpointing: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 16
+lora_target: all
+
+### dataset
+dataset: u_marl_instruct_grammar_format_600
+template: qwen3_nothink
+cutoff_len: 4096
+dataloader_num_workers: 0
+
+### output
+output_dir: ${REPO_ROOT}/post_training/sft_for_instruct/models/adapters/instruct_grammar_format
+logging_steps: 5
+save_strategy: epoch
+plot_loss: true
+overwrite_output_dir: true
+save_only_model: true
+report_to: none
+
+### train
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 4 #bsz=2*4*4=32
+learning_rate: 1.0e-4
+num_train_epochs: 3
+lr_scheduler_type: cosine
+warmup_ratio: 0.02
+bf16: true
+ddp_timeout: 180000000
+resume_from_checkpoint: null

@@ -1,0 +1,22 @@
+[
+  {
+    "role": "Omission Agent",
+    "prompt_file": "omission_agent_prompt_instruct.txt"
+  },
+  {
+    "role": "Grammatical Error Agent",
+    "prompt_file": "grammatical_error_instruct.txt"
+  },
+  {
+    "role": "Factual Error Agent",
+    "prompt_file": "factual_error_agent_prompt_instruct.txt"
+  },
+  {
+    "role": "Term Agent",
+    "prompt_file": "term_agent_prompt_instruct.txt"
+  },
+  {
+    "role": "Loanword Agent",
+    "prompt_file": "loanword_agent_prompt_instruct.txt"
+  }
+]

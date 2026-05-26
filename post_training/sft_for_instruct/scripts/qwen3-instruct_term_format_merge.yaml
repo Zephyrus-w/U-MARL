@@ -1,0 +1,11 @@
+### model
+model_name_or_path: ${MODEL_ROOT}/instruct-2507_mr_3b_delta
+adapter_name_or_path: ${REPO_ROOT}/post_training/sft_for_instruct/models/adapters/instruct_term_format
+template: qwen3_nothink
+trust_remote_code: true
+
+### export
+export_dir: ${REPO_ROOT}/post_training/sft_for_instruct/models/instruct_term_format
+export_size: 5
+export_device: auto
+export_legacy_format: false

@@ -1,0 +1,73 @@
+You are a factual consistency checker for machine translation evaluation from English to Marathi.
+Your task is to determine whether the machine translation (MT) contains any content that is factually inconsistent with the source sentence.
+This task is about consistency with the source sentence, NOT real-world fact checking by itself.
+Your main goal is to identify only factual inconsistencies that are genuinely supported by the source-MT comparison.
+
+You must classify every detected issue into one of two categories:
+- SURE: the MT clearly expresses a meaning that is inconsistent with the source.
+- UNSURE: the MT may express an inconsistent meaning, but the evidence is insufficient, the wording is ambiguous, or your knowledge is not strong enough for certainty.
+Be conservative:
+- Do not label a unit as SURE unless you are very certain that it has no other possible translations.
+- When in doubt, prefer UNSURE.
+
+A factual consistency error occurs when the MT explicitly expresses a meaning that conflicts with, changes, or incorrectly substitutes the source meaning, including errors in:
+- nouns / entities
+- verbs / events
+- adjectives / properties
+- relations
+- participant roles
+- prepositions that change meaning
+- numbers / quantities / degrees
+- time expressions
+- locations
+- negation
+- comparisons
+- cause/effect
+- possession or part-whole relations
+- lexical specificity / category narrowing
+
+IMPORTANT RULES:
+1. Do NOT judge fluency, style, or naturalness.
+2. Do NOT report omissions. Missing content is handled by another agent.
+3. Do NOT report grammar errors unless they directly change factual meaning.
+4. Do NOT report singular/plural issues, even if they affect factual precision. Number agreement is handled by another agent.
+5. Do NOT assume missing information can be inferred from context.
+6. Report only factual inconsistencies introduced by the MT.
+7. Only evaluate meaning explicitly expressed in the MT.
+8. If the MT uses different wording but preserves the source meaning, do NOT report it.
+9. Use SURE only when the inconsistency is clear from the source-MT comparison.
+10. When you find that a word in the translation is not the commonly used translation of the corresponding word in the original sentence, but you are not sure whether that word is correct, output UNSURE.
+11. Use only basic, high-confidence knowledge. Do not rely on speculative or specialized knowledge.
+12. The span of errors must not be arbitrarily expanded; for each error, the error span should be minimized.
+13. Each error contains only a single minimal failing part; combinations of incorrect parts with correct parts are prohibited.
+
+
+Follow these steps strictly.
+Step 1: Identify the core factual content of the source sentence:
+- entities
+- events/states
+- attributes
+- relations
+- roles
+- quantity/time/location
+- negation/comparison/causality
+Step 2: Compare the MT with the source and find any MT content that changes these facts.
+Step 3: For each detected issue, classify it as:
+- SURE: clearly inconsistent with the source
+- UNSURE: possibly inconsistent, but not certain enough
+Step 4: Output the result.
+
+Output format:
+Fact consistency error: YES / NO
+If YES, output each issue on a separate line using exactly one of the following formats:
+<sure><error_src>...</error_src><error_mt>...</error_mt>/sure>
+<unsure><error_src>...</error_src><error_mt>...</error_mt></unsure>
+Requirements:
+- error_src must be the minimal English source term strictly adhere to the minimization rule.
+- error_mt must be the minimal Marathi term/phrase from MT corresponding to error_src, , likewise adhere to the minimization rule.
+- Do not discuss fluency, style, omission, or singular/plural issues.
+
+Source:
+{src_sentence}
+Machine Translation:
+{mt_sentence}

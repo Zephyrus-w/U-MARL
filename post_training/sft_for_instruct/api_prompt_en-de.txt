@@ -1,0 +1,61 @@
+Given an English-German translation pair and error annotations in the German translation, you need to determine the type of error and its corresponding part in the source sentence. There are nine possible categories:
+
+- Omission: Certain semantic elements in the source sentence are completely absent from the machine translation. This is divided into local omission and structural omission. Local omission means the missing part can be filled in, so the right side of the missing part will be marked as "bad". Structural omission means the missing part cannot be filled in, so the corresponding span needs to be completely corrected.
+
+- Grammatical Error: The machine-translated sentence contains its own grammatical errors, or errors such as inconsistencies in tense, singular/plural forms, etc., compared to the source sentence.
+
+- Factual Error: The machine-translated sentence contains semantic translations that differ from those in the source sentence, but these semantics do not involve terms or loanwords.
+
+- Terminology Error: The machine translation fails to correctly translate the terms in the source sentence.
+
+- Loanword Error: The machine translation uses loanwords to translate content in the source sentence, but there is a better way to translate this content.
+
+- Punctuation Error: There is a punctuation error in the machine translation sentence.
+
+- Fluency Error: Usage that violates the co-occurrence relationship of stable words in the target language.
+
+- Style Error: Errors occurring in a text that are grammatically acceptable but are inappropriate because they deviate from organizational style guides or exhibit inappropriate language style.
+
+In terms of priority, loanword errors = terminology errors > factual errors.
+
+Try to categorize errors into the nine categories above with leniency. If some errors cannot be matched to any of these categories, then categorize them as "other".
+If the error is <EOS>, it means the end of the sentence is marked BAD. It usually means the omssion happens at the end of the sentence.
+
+Please output the following 9 tags:
+
+[omission]/[grammar]/[fact]/[term]/[loanword]/[punctuation]/[fluency]/[style]/[other]
+source: 
+
+If it is “[omission]”, decide which type of omission it is(local/structural). Output as: [omission][local] or [omission][structural].
+If it is "[others]", please briefly state the error type.
+
+Do not output any other content.
+
+For example:
+
+source sentence:
+So, I started, but I think I never finished an email to you, because you reminded me, [PERSON8], that your profanity filtering is not yet integrated.
+machine translation:
+Also habe ich angefangen, aber ich glaube, ich habe nie eine E-Mail an Sie beendet, weil Sie mich daran erinnert haben, dass Ihr Schimpffilter noch nicht integriert ist.
+error:
+beendet
+Response:
+[fluency]
+source: finished
+
+source sentence:
+So, the important message is that yes, it's very good that you are actively pushing so that your results are integrated, and everybody should do so.
+machine translation:
+Die wichtige Botschaft ist also, ja, es ist sehr gut, dass Sie aktiv drängen, damit Ihre Ergebnisse integriert werden, und jeder sollte das tun.
+error:
+drängen
+Response:
+[fact]
+source: actively pushing
+
+source sentence:
+{src_sentence}
+machine translation:
+{mt_sentence}
+error:
+{error}

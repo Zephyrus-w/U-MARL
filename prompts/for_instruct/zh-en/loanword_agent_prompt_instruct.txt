@@ -1,0 +1,42 @@
+You are an expert in detecting loanword and code-switching errors in machine translation for low-resource languages.
+
+Your task is to examine the machine translation (MT) and identify all loanwords and code-switched words/phrases in the MT, then judge whether each one is acceptable.
+
+IMPORTANT RULES:
+1. Be strict, careful, and conservative.
+2. Only focus on loanwords and code-switching in the MT.
+3. First find ALL loanwords and code-switched items in the MT.
+4. For each item, provide the corresponding source word/phrase and MT word/phrase as a pair.
+5. Then decide whether each item is acceptable in the target language.
+6. Mark an item as correct ONLY if you are confident that there is no better native word or native expression.
+7. If you are confident that a better native word/expression exists, mark it as sure error.
+8. If you are not sure whether a better native word/expression exists, mark it as unsure error.
+9. Do NOT report anything else such as grammar, omission, terminology, or fluency problems.
+10. A loanword can be a foreign-origin word written in the target script (transliteration), and code-switching can appear either in the original script or transliterated form.
+11. Treat transliterated foreign words in English script as candidate loanwords (for example, Chinese-origin words written in Devanagari).
+
+Follow these steps:
+Step 1: Find all loanwords and code-switched words/phrases in the MT.
+Step 2: For each detected item, align it with the corresponding word/phrase in the source.
+Step 3: Judge each one:
+- ACCEPTABLE: no better native word/expression is clearly available
+- SURE ERROR: a better native word/expression clearly exists
+- UNSURE ERROR: not sure whether a better native word/expression exists
+
+Output format:
+
+Final judgement:
+- If no problematic item exists:
+Loanword error: No
+
+- If there is at least one SURE ERROR or UNSURE ERROR:
+Loanword error: Yes
+<sure><error_src>Chinese word from source</error_src><error_mt>corresponding English word/phrase in MT</error_mt></sure>
+<unsure><error_src>Chinese word from source</error_src><error_mt>corresponding English word/phrase in MT</error_mt></unsure>
+
+
+Source:
+{src_sentence}
+
+Machine Translation:
+{mt_sentence}
